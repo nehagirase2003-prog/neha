@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neha Girase — Personal Portfolio</title>
+  <meta name="description" content="Personal portfolio of Neha Girase — developer, designer, and problem solver.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    /* ===== Variables & Reset ===== */
+    :root{
+      --bg: #0f1724;
+      --surface: #0b1220;
+      --muted: #94a3b8;
+      --accent: #7c3aed;
+      --glass: rgba(255,255,255,0.04);
+      --card: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      --radius: 14px;
+      --max-width: 1100px;
+      --ff: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--ff);
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.09), transparent),
+                  radial-gradient(900px 500px at 90% 90%, rgba(59,130,246,0.04), transparent),
+                  var(--bg);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:40px 20px;
+    }
+
+    /* ===== Layout ===== */
+    .container{max-width:var(--max-width);margin:0 auto}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:36px}
+    .brand{display:flex;gap:14px;align-items:center}
+    .avatar{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:inline-grid;place-items:center;font-weight:800}
+    .brand h1{font-size:18px;margin:0}
+    nav{display:flex;gap:12px}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600}
+    nav a:hover{background:var(--glass);color:var(--accent)}
+
+    main{display:grid;grid-template-columns:1fr;gap:28px}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr;gap:18px;background:var(--card);padding:28px;border-radius:var(--radius);box-shadow:0 6px 30px rgba(2,6,23,0.6)}
+    .hero-grid{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:center}
+    .headline{font-size:28px;margin:0 0 8px}
+    .lead{color:var(--muted);margin:0 0 18px}
+    .cta{display:flex;gap:12px}
+    .btn{background:linear-gradient(90deg,var(--accent),#06b6d4);padding:10px 16px;border-radius:12px;color:white;border:0;cursor:pointer;font-weight:700}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+
+    .profile-card{background:rgba(255,255,255,0.02);padding:18px;border-radius:12px}
+    .profile-card h3{margin:0 0 8px}
+    .meta{color:var(--muted);font-size:14px}
+    .skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .pill{background:rgba(255,255,255,0.02);padding:6px 10px;border-radius:999px;font-weight:600;font-size:13px}
+
+    /* Projects grid */
+    .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+    .project{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:16px;border-radius:12px}
+    .project h4{margin:0 0 6px}
+    .project p{color:var(--muted);margin:0 0 12px}
+    .tags{display:flex;gap:8px;flex-wrap:wrap}
+
+    /* Contact */
+    .contact{display:grid;grid-template-columns:1fr 360px;gap:20px}
+    form{display:flex;flex-direction:column;gap:12px;padding:18px;background:rgba(255,255,255,0.02);border-radius:12px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:8px;color:inherit}
+    textarea{min-height:140px}
+
+    footer{margin-top:28px;color:var(--muted);font-size:14px;text-align:center}
+
+    /* Responsive */
+    @media (max-width:880px){
+      .hero-grid,.contact{grid-template-columns:1fr}
+      nav{display:none}
+      header{gap:12px}
+    }
+
+    /* Micro animations */
+    .fade-up{opacity:0;transform:translateY(8px);animation:fadeUp .6s ease forwards}
+    @keyframes fadeUp{to{opacity:1;transform:none}}
+
+    /* Theme: simple light toggle (JS flips data-theme) */
+    :root[data-theme='light']{
+      --bg: #f7fafc; --surface:#ffffff; --muted:#475569; --accent:#6d28d9; color: #071033;
+    }
+
+    /* Accessibility focus */
+    a:focus,button:focus,input:focus,textarea:focus{outline:3px solid rgba(124,58,237,0.18);outline-offset:2px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="avatar" aria-hidden>NG</div>
+        <div>
+          <h1>Neha Girase</h1>
+          <div style="color:var(--muted);font-size:13px">Front-end Developer • UI/UX Enthusiast</div>
+        </div>
+      </div>
+
+      <nav aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div style="display:flex;gap:8px;align-items:center">
+        <button id="themeToggle" class="btn ghost" aria-pressed="false" title="Toggle theme">🌙</button>
+        <a class="btn" href="#contact">Hire me</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-grid">
+          <div>
+            <h2 id="hero-title" class="headline">Hi, I'm Neha — I build delightful web experiences.</h2>
+            <p class="lead">A front-end developer who brings design and code together. I focus on fast, accessible interfaces and clear user journeys.</p>
+            <div class="cta">
+              <a class="btn" href="#projects">See my work</a>
+              <a class="btn ghost" href="#contact">Let's talk</a>
+            </div>
+
+            <div style="margin-top:18px">
+              <strong>Specialties:</strong>
+              <div class="skills" style="margin-top:8px">
+                <span class="pill">HTML</span>
+                <span class="pill">CSS</span>
+                <span class="pill">JavaScript</span>
+                <span class="pill">React</span>
+                <span class="pill">Responsive Design</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="profile-card" aria-label="Profile card">
+            <h3>About me</h3>
+            <p class="meta">I craft interfaces and interactions. When I'm not coding I enjoy illustration and learning product design.</p>
+            <div style="margin-top:12px">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div>
+                  <div style="font-weight:800">5+</div>
+                  <div style="color:var(--muted);font-size:13px">Years experience</div>
+                </div>
+                <div>
+                  <div style="font-weight:800">20+</div>
+                  <div style="color:var(--muted);font-size:13px">Projects shipped</div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="projects" aria-labelledby="projects-title">
+        <h3 id="projects-title" style="margin:6px 0 12px">Selected projects</h3>
+        <div class="projects">
+          <article class="project fade-up" tabindex="0">
+            <h4>Portfolio Website</h4>
+            <p>Responsive single-page portfolio with interactive UI components and animations.</p>
+            <div class="tags"><span class="pill">HTML</span><span class="pill">CSS</span><span class="pill">JavaScript</span></div>
+          </article>
+
+          <article class="project fade-up" tabindex="0">
+            <h4>Task Manager App</h4>
+            <p>Progressive web app to manage tasks offline and sync with the cloud.</p>
+            <div class="tags"><span class="pill">React</span><span class="pill">PWA</span></div>
+          </article>
+
+          <article class="project fade-up" tabindex="0">
+            <h4>Design System</h4>
+            <p>Reusable component library with tokens, accessible components and docs.</p>
+            <div class="tags"><span class="pill">Design Tokens</span><span class="pill">Storybook</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="skills" aria-labelledby="skills-title">
+        <h3 id="skills-title" style="margin:6px 0 12px">Skills & Tools</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">
+          <div class="project">
+            <strong>Languages</strong>
+            <p class="meta">HTML, CSS, JS (ES6+)</p>
+          </div>
+          <div class="project">
+            <strong>Frameworks</strong>
+            <p class="meta">React, Next.js (familiar)</p>
+          </div>
+          <div class="project">
+            <strong>Tools</strong>
+            <p class="meta">Git, Figma, Vite, Webpack</p>
+          </div>
+          <div class="project">
+            <strong>Testing</strong>
+            <p class="meta">Cypress, Jest</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-title">
+        <h3 id="contact-title" style="margin:6px 0 12px">Contact</h3>
+        <div class="contact">
+          <form id="contactForm" onsubmit="return submitForm(event)">
+            <label for="name">Name</label>
+            <input id="name" name="name" required placeholder="Your name">
+
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required placeholder="you@example.com">
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required placeholder="How can I help?"></textarea>
+
+            <div style="display:flex;gap:8px;align-items:center">
+              <button class="btn" type="submit">Send message</button>
+              <button type="button" class="btn ghost" onclick="copyEmail()">Copy email</button>
+            </div>
+            <div id="formStatus" style="color:var(--muted);font-size:13px"></div>
+          </form>
+
+          <aside class="profile-card">
+            <h4>Let's connect</h4>
+            <p class="meta">Email: <a href="mailto:hello@example.com" style="color:var(--accent)">hello@example.com</a></p>
+            <p class="meta">Location: Mumbai, India</p>
+            <div style="margin-top:10px">
+              <a href="#" style="display:inline-block;margin-right:8px">LinkedIn</a>
+              <a href="#" style="display:inline-block;margin-right:8px">GitHub</a>
+              <a href="#" style="display:inline-block">Dribbble</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <footer>
+        © <span id="year"></span> Neha Girase — Built with ❤️ • <small style="color:var(--muted)">Single-file starter</small>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    // Small JS: theme toggle, form submit (demo), copy email, set year, reveal animations
+    (function(){
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const saved = localStorage.getItem('theme');
+      if(saved) root.setAttribute('data-theme', saved);
+      updateToggle();
+
+      themeToggle.addEventListener('click', ()=>{
+        const current = root.getAttribute('data-theme');
+        const next = current === 'light' ? '' : 'light';
+        if(next) root.setAttribute('data-theme', next); else root.removeAttribute('data-theme');
+        localStorage.setItem('theme', next);
+        updateToggle();
+      });
+
+      function updateToggle(){
+        const isLight = root.getAttribute('data-theme') === 'light';
+        themeToggle.textContent = isLight ? '🌞' : '🌙';
+        themeToggle.setAttribute('aria-pressed', isLight);
+      }
+
+      // Form submit (demo only) — doesn't send network requests
+      window.submitForm = function(e){
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const msg = document.getElementById('message').value.trim();
+        const status = document.getElementById('formStatus');
+        if(!name||!email||!msg){ status.textContent = 'Please fill the form.'; return false }
+        status.textContent = 'Thanks '+name+" — message ready to send (demo).";
+        // Example: you could POST to a server or use Formspree / Netlify forms here.
+        e.target.reset();
+        return false;
+      }
+
+      window.copyEmail = function(){
+        navigator.clipboard && navigator.clipboard.writeText('hello@example.com').then(()=>{
+          const status = document.getElementById('formStatus');
+          status.textContent = 'Email copied to clipboard.';
+        });
+      }
+
+      // small reveal for elements with .fade-up
+      document.addEventListener('DOMContentLoaded', ()=>{
+        document.querySelectorAll('.fade-up').forEach((el,i)=>{
+          el.style.animationDelay = (i*120)+'ms';
+          el.classList.add('fade-up');
+        });
+        document.getElementById('year').textContent = new Date().getFullYear();
+      });
+
+      // Smooth scrolling for internal links
+      document.querySelectorAll('a[href^="#"]').forEach(a=>{
+        a.addEventListener('click', (ev)=>{
+          const href = a.getAttribute('href');
+          if(href.length>1){
+            ev.preventDefault();
+            document.querySelector(href).scrollIntoView({behavior:'smooth',block:'start'});
+          }
+        })
+      });
+    })();
+  </script>
+</body>
+</html>
